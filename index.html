@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jogo de Panelas: como jogar</title>
+<meta name="description" content="Regras do Jogo de Panelas, um duelo de chefs para 2 jogadores, com animação narrada em 3D. Capriche no prato. Blefe na panela.">
+<meta name="theme-color" content="#1d2a4a">
+<link rel="canonical" href="https://leokanan.github.io/jogo-de-panelas/">
+<meta property="og:type" content="website"><meta property="og:locale" content="pt_BR"><meta property="og:url" content="https://leokanan.github.io/jogo-de-panelas/">
+<meta property="og:title" content="Jogo de Panelas: como jogar"><meta property="og:description" content="Um duelo de chefs para 2 jogadores. Veja a animação e as regras."><meta property="og:image" content="https://leokanan.github.io/jogo-de-panelas/assets/compartilhar.jpg">
+<link rel="icon" type="image/webp" href="assets/pecas/pote0.webp">
+<link rel="preload" href="fontes/LilitaOne.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="pular" href="#regras">Ir para as regras</a>
+<header class="topo">
+  <h1><img src="assets/titulo.webp" width="1000" height="364" alt="Jogo de Panelas. Capriche no prato. Blefe na panela."></h1>
+  <p class="ficha"><span>2 jogadores</span><span>cerca de 20 minutos</span></p>
+</header>
+<main>
+<section class="video" aria-label="Animação: como jogar">
+  <div id="palco" class="inicio">
+    <canvas id="cena" aria-hidden="true"></canvas>
+    <img class="reserva" src="assets/capa.webp" alt="" loading="lazy">
+    <p id="legenda" aria-hidden="true"></p>
+    <button id="comecar" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z"/></svg><span class="a">Aprenda a jogar em 2 minutos</span><span class="b">Ver de novo</span></button>
+    <div id="controles" hidden>
+      <button id="tocar" type="button" aria-label="Tocar"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pl" d="M7 4.5v15l12.5-7.5z"/><path class="pa" d="M6 5h4.2v14H6zM13.8 5H18v14h-4.2z"/></svg></button>
+      <input id="barra" type="range" min="0" max="130" step="0.1" value="0" aria-label="Posição da animação">
+      <span id="tempo">0:00</span>
+      <button id="mudo" type="button" aria-label="Sem som" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5v5h3.5L12.5 19V5L7.5 9.5z"/><path class="som" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path class="xis" d="m16 9.5 5 5m0-5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+      <button id="cheia" type="button" aria-label="Tela cheia"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+  </div>
+  <audio id="voz" src="assets/narracao.mp3" preload="metadata"></audio>
+  <nav id="capitulos" aria-label="Partes da animação"></nav>
+  <noscript><p class="aviso">A animação precisa de JavaScript. As regras completas estão abaixo.</p></noscript>
+</section>
+
+<div id="regras" class="regras">
+<nav class="indice" aria-label="Regras"><a href="#objetivo">Objetivo</a><a href="#preparar">Preparar</a><a href="#disputa">Disputa</a><a href="#empate">Empate</a><a href="#fim">Fim</a><a href="#panelas">Panelas</a><a href="#criticos">Críticos</a></nav>
+
+<section id="objetivo">
+  <h2>Objetivo</h2>
+  <p class="abre">Dois restaurantes disputam os críticos mais exigentes da cidade. Monte o prato de maior valor, engane o rival e termine com mais estrelas depois de 3 rodadas.</p>
+</section>
+
+<section id="caixa">
+  <h2>O que vem na caixa</h2>
+  <ul class="lista caixa">
+    <li><b>10</b> panelas com tampa</li><li><b>20</b> ingredientes</li><li><b>16</b> cartas de crítico</li><li><b>2</b> escudos</li><li><b>6</b> fichas de estrela: duas +2, duas +1 e duas −1</li><li><b>1</b> manual</li>
+  </ul>
+</section>
+
+<section id="preparar">
+  <h2>Prepare a rodada</h2>
+  <ol class="passos">
+    <li>Um jogador é o <b class="v">Restaurante Vermelho</b>, o outro é o <b class="z">Restaurante Azul</b>. Cada um monta o seu escudo.</li>
+    <li>Cada um pega 10 ingredientes e deixa atrás do escudo.</li>
+    <li>Embaralhem as 10 panelas e deem 4 para cada um. As 2 que sobram ficam fora da rodada.</li>
+    <li>Embaralhem os críticos e abram 4 cartas no centro da mesa.</li>
+  </ol>
+  <h3>Seus 10 ingredientes</h3>
+  <ul class="ingr"><li><img src="assets/pecas/carne.webp" width="210" height="210" alt="" loading="lazy"><b>Carne</b><span class="vale">vale 4</span><span>2 por jogador</span></li><li><img src="assets/pecas/peixe.webp" width="210" height="210" alt="" loading="lazy"><b>Peixe</b><span class="vale">vale 3</span><span>2 por jogador</span></li><li><img src="assets/pecas/legume.webp" width="210" height="210" alt="" loading="lazy"><b>Legume</b><span class="vale">vale 2</span><span>3 por jogador</span></li><li><img src="assets/pecas/tempero.webp" width="210" height="210" alt="" loading="lazy"><b>Tempero</b><span class="vale">vale 1</span><span>3 por jogador</span></li></ul>
+</section>
+
+<section id="disputa">
+  <h2>A disputa</h2>
+  <p>Os 4 críticos da rodada são disputados um por vez. Quem abre alterna a cada disputa e a cada rodada.</p>
+  <ol class="passos">
+    <li><b>Anuncie.</b> Quem abre escolhe uma das suas panelas e mostra qual é.</li>
+    <li><b>Encha em segredo.</b> Atrás do escudo, coloca os ingredientes que quiser e tampa. Pode ser nenhum.</li>
+    <li><b>Responda.</b> O adversário escolhe uma panela dele e também enche em segredo.</li>
+    <li><b>Revelem.</b> Destampem e somem os valores, com as regras da panela e do crítico.</li>
+    <li><b>Maior valor leva o crítico</b> e ganha as estrelas impressas na cor do seu restaurante.</li>
+  </ol>
+  <div class="notas">
+    <p>Os dois gastam o que colocaram. O que foi gasto fica à vista na mesa até o fim da rodada, e o que sobra fica atrás do escudo.</p>
+    <p>Cada panela só pode ser usada uma vez por rodada.</p>
+    <p>Se a regra do crítico e a da panela discordam, vale a do crítico.</p>
+  </div>
+  <figure class="exemplo"><figcaption>Exemplo</figcaption>
+    <div class="lado v"><span>Vermelho</span><img src="assets/pecas/carne.webp" width="90" height="90" alt="carne" loading="lazy"><img src="assets/pecas/legume.webp" width="90" height="90" alt="legume" loading="lazy"><b>4 + 2 = 6</b></div>
+    <div class="lado z"><span>Azul</span><img src="assets/pecas/peixe.webp" width="90" height="90" alt="peixe" loading="lazy"><img src="assets/pecas/tempero.webp" width="90" height="90" alt="tempero" loading="lazy"><b>3 + 1 = 4</b></div>
+    <p>O Vermelho leva o crítico.</p></figure>
+</section>
+
+<section id="empate">
+  <h2>Deu empate?</h2>
+  <p>Ninguém leva. O crítico se junta ao próximo, e quem vencer a disputa seguinte fica com os dois, mesmo que ela seja na outra rodada. Se o empate for na última disputa do jogo, o crítico é descartado.</p>
+</section>
+
+<section id="fim">
+  <h2>Fim da rodada e do jogo</h2>
+  <p>A rodada acaba depois de 4 críticos. Recolham todos os ingredientes, sorteiem 4 panelas novas para cada um e abram mais 4 críticos. Guardem os críticos que já venceram.</p>
+  <p>Depois de <b>3 rodadas</b>, somem as estrelas. Quem tiver mais vence. Se os dois tiverem o mesmo total, é empate.</p>
+</section>
+
+<section id="panelas">
+  <h2>As 10 panelas</h2>
+  <p>O símbolo da tampa e da frente mostra a regra.</p>
+  <ul class="potes"><li><img src="assets/pecas/pote0.webp" width="420" height="420" alt="" loading="lazy"><div><h3>Carne +1</h3><p>Cada carne vale mais 1.</p></div></li><li><img src="assets/pecas/pote1.webp" width="420" height="420" alt="" loading="lazy"><div><h3>Legume +1</h3><p>Cada legume vale mais 1.</p></div></li><li><img src="assets/pecas/pote2.webp" width="420" height="420" alt="" loading="lazy"><div><h3>Máximo 2</h3><p>No máximo 2 ingredientes.</p></div></li><li><img src="assets/pecas/pote3.webp" width="420" height="420" alt="" loading="lazy"><div><h3>Mínimo 3</h3><p>No mínimo 3 ingredientes. Se você tem menos de 3, use todos.</p></div></li><li><img src="assets/pecas/pote4.webp" width="420" height="420" alt="" loading="lazy"><div><h3>Só 1 tipo</h3><p>Só 1 tipo de ingrediente.</p></div></li><li><img src="assets/pecas/pote5.webp" width="420" height="420" alt="" loading="lazy"><div><h3>Sem carne</h3><p>Não pode carne.</p></div></li><li><img src="assets/pecas/pote6.webp" width="420" height="420" alt="" loading="lazy"><div><h3>Sem peixe</h3><p>Não pode peixe.</p></div></li><li><img src="assets/pecas/pote7.webp" width="420" height="420" alt="" loading="lazy"><div><h3>Estrela +2</h3><p>Se você vencer com ela, ganha mais 2 estrelas.</p></div></li><li><img src="assets/pecas/pote8.webp" width="420" height="420" alt="" loading="lazy"><div><h3>Estrela −1</h3><p>Quem vencer a disputa ganha 1 estrela a menos, seja qual for o dono da panela.</p></div></li><li><img src="assets/pecas/pote9.webp" width="420" height="420" alt="" loading="lazy"><div><h3>Vence empate</h3><p>Se der empate, você vence.</p></div></li></ul>
+</section>
+
+<section id="criticos">
+  <h2>Os 16 críticos</h2>
+  <p>Cada partida usa 12. As estrelas do lado vermelho são do Vermelho, as do lado azul são do Azul. Nove críticos mudam uma regra, para os dois jogadores.</p>
+  <ul class="criticos"><li><img src="assets/cartas/01.webp" width="504" height="704" alt="Gordon Rancho. Vermelho: 3 estrelas. Azul: 2 estrelas." loading="lazy"><p>Cada ingrediente vale mais 1.</p></li><li><img src="assets/cartas/02.webp" width="504" height="704" alt="Jaime Oliva. Vermelho: 2 estrelas. Azul: 2 estrelas." loading="lazy"><p>Máximo de 2 ingredientes na panela.</p></li><li><img src="assets/cartas/03.webp" width="504" height="704" alt="Antônio Bordão. Vermelho: 3 estrelas. Azul: 3 estrelas." loading="lazy"><p class="sem">Sem regra especial</p></li><li><img src="assets/cartas/04.webp" width="504" height="704" alt="Érico Jacaré. Vermelho: 1 estrela. Azul: 3 estrelas." loading="lazy"><p class="sem">Sem regra especial</p></li><li><img src="assets/cartas/05.webp" width="504" height="704" alt="Paola Caramelo. Vermelho: 3 estrelas. Azul: 1 estrela." loading="lazy"><p class="sem">Sem regra especial</p></li><li><img src="assets/cartas/06.webp" width="504" height="704" alt="Henrique Fumaça. Vermelho: 2 estrelas. Azul: 4 estrelas." loading="lazy"><p class="sem">Sem regra especial</p></li><li><img src="assets/cartas/07.webp" width="504" height="704" alt="Olivier Baguette. Vermelho: 4 estrelas. Azul: 2 estrelas." loading="lazy"><p class="sem">Sem regra especial</p></li><li><img src="assets/cartas/08.webp" width="504" height="704" alt="Júlia Chilli. Vermelho: 1 estrela. Azul: 4 estrelas." loading="lazy"><p class="sem">Sem regra especial</p></li><li><img src="assets/cartas/09.webp" width="504" height="704" alt="Massimo Bolotta. Vermelho: 4 estrelas. Azul: 1 estrela." loading="lazy"><p class="sem">Sem regra especial</p></li><li><img src="assets/cartas/10.webp" width="504" height="704" alt="Dona Couve-Flor. Vermelho: 2 estrelas. Azul: 3 estrelas." loading="lazy"><p>Carne vale −2.</p></li><li><img src="assets/cartas/11.webp" width="504" height="704" alt="Francis Malpassado. Vermelho: 3 estrelas. Azul: 2 estrelas." loading="lazy"><p>Carne vale 6.</p></li><li><img src="assets/cartas/12.webp" width="504" height="704" alt="Nobu Maresia. Vermelho: 2 estrelas. Azul: 2 estrelas." loading="lazy"><p>Peixe vale 5.</p></li><li><img src="assets/cartas/13.webp" width="504" height="704" alt="Alex Alface. Vermelho: 2 estrelas. Azul: 2 estrelas." loading="lazy"><p>Legume vale 3.</p></li><li><img src="assets/cartas/14.webp" width="504" height="704" alt="Rita Louro. Vermelho: 4 estrelas. Azul: 3 estrelas." loading="lazy"><p>Tempero vale 3.</p></li><li><img src="assets/cartas/15.webp" width="504" height="704" alt="Paul Bechamel. Vermelho: 3 estrelas. Azul: 3 estrelas." loading="lazy"><p>As panelas não têm efeito nesta disputa.</p></li><li><img src="assets/cartas/16.webp" width="504" height="704" alt="Ana Maria Brasa. Vermelho: 1 estrela. Azul: 3 estrelas." loading="lazy"><p>Quem perder ganha 1 estrela.</p></li></ul>
+</section>
+</div>
+</main>
+<footer>
+  <img src="assets/chave-mestra-lab.webp" width="340" height="129" alt="Chave-Mestra Lab" loading="lazy">
+  <p><b>Atenção:</b> contém peças pequenas que podem ser engolidas. Não recomendado para menores de 3 anos.</p>
+</footer>
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>
