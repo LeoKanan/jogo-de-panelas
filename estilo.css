@@ -13,7 +13,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:4px solid var(--amarelo);outline-offset:2px;box-shadow:0 0 0 2px var(--navy)}
 .pular{position:absolute;left:-999px}.pular:focus{left:12px;top:12px;z-index:9;background:#fff;padding:8px 14px;border-radius:8px}
 .topo{background:var(--ceu);text-align:center;padding:14px 16px 88px}
-.topo h1 img{width:min(340px,78vw);margin:auto;border-radius:clamp(26px,7.6vw,39px)}
+.topo h1 img{width:min(340px,78vw);margin:auto}
 .ficha{display:flex;justify-content:center;gap:10px;margin-top:10px;font-weight:900}
 .ficha span{background:var(--papel);border-radius:99px;padding:3px 14px}
 .video{max-width:1040px;margin:-76px auto 0;padding:0 14px}
