@@ -71,9 +71,13 @@ section>p+.passos{margin-top:18px}
 .exemplo{margin-top:18px;background:var(--papel);border-radius:var(--raio);padding:16px 20px;display:grid;grid-template-columns:1fr 1fr;gap:6px 18px}
 .exemplo figcaption,.exemplo>p{grid-column:1/-1}.exemplo figcaption{font:400 1.3rem/1.2 "Lilita One",Nunito}
 .lado{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px}.lado span{width:100%;font-weight:900}.lado img{width:62px}.lado b{font:400 1.45rem/1 "Lilita One",Nunito}
-.potes{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(380px,100%),1fr));gap:14px;margin-top:16px}
-.potes li{display:flex;align-items:center;gap:14px;background:var(--papel);border-radius:var(--raio);padding:8px 18px 8px 8px}
-.potes img{width:124px;flex:none}.potes p{line-height:1.4;margin-top:3px}
+.fogao{margin-top:24px;background:var(--papel);border-radius:var(--raio);padding:18px 20px;display:grid;grid-template-columns:190px 1fr;gap:8px 24px;align-items:center}
+.fogao img{width:100%;border-radius:6.5%/4.7%}.fogao p{margin-top:8px}
+.tipo{margin-top:18px;background:var(--papel);border-radius:var(--raio);padding:12px 18px 20px}
+.tipo header{display:flex;align-items:center;gap:14px}.tipo header img{width:104px;flex:none}
+.tipo ul{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tipo li img{width:100%;border-radius:6.5%/4.7%}.tipo li p{line-height:1.35}
+.tipo h4{font:400 1.2rem/1.2 "Lilita One",Nunito;margin:10px 0 3px}
 .criticos{display:grid;grid-template-columns:repeat(4,1fr);gap:22px 16px;margin-top:18px}
 .criticos img{border-radius:6.5%/4.7%;width:100%}.criticos p{text-align:center;line-height:1.3;margin-top:8px}.criticos .sem{color:#5b6274}
 footer{background:var(--navy);color:#fff;text-align:center;padding:34px 20px 44px;display:grid;justify-items:center;gap:16px}
@@ -85,6 +89,8 @@ footer img{width:190px}footer p{max-width:52ch}
  #capitulos button{flex:none}
  .indice{justify-content:flex-start;margin-inline:-18px;padding-inline:10px}
  .ingr{grid-template-columns:repeat(2,1fr)}.criticos{grid-template-columns:repeat(2,1fr)}
- .potes img{width:104px}#tempo{font-size:.8rem}
+ .fogao{grid-template-columns:1fr;padding:18px}.fogao img{width:min(200px,70%);margin:0 auto}
+ .tipo ul{grid-template-columns:1fr;gap:12px}.tipo li{display:grid;grid-template-columns:104px 1fr;gap:14px;align-items:center}.tipo h4{margin-top:0}
+ #tempo{font-size:.8rem}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
